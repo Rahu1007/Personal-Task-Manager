@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-parchment font-body text-ink-800 antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b0a47f' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  * {
+    @apply transition-colors duration-150;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink-800 text-parchment px-5 py-2.5 rounded-lg font-body font-medium text-sm
+           hover:bg-ink-700 active:scale-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-ink-500 px-3 py-2 rounded-lg text-sm font-medium
+           hover:bg-ink-100 hover:text-ink-800 active:scale-95 transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium
+           hover:bg-red-700 active:scale-95 transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full border border-ink-200 rounded-lg px-3.5 py-2.5 text-sm font-body
+           bg-white text-ink-800 placeholder-ink-300
+           focus:outline-none focus:ring-2 focus:ring-ink-400 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .task-card {
+    @apply bg-white border border-ink-100 rounded-xl p-4 shadow-sm
+           hover:shadow-md hover:border-ink-200 transition-all duration-200;
+  }
+
+  .filter-pill {
+    @apply px-4 py-1.5 rounded-full text-sm font-medium font-body transition-all duration-150
+           border cursor-pointer;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+
+/* Checkbox custom style */
+input[type="checkbox"] {
+  @apply appearance-none w-5 h-5 border-2 border-ink-300 rounded-md cursor-pointer
+         flex-shrink-0 transition-all duration-150;
+  background-image: none;
+}
+input[type="checkbox"]:checked {
+  @apply bg-ink-700 border-ink-700;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8L6.5 11L12.5 5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+/* Overdue glow */
+.overdue-card {
+  border-left: 3px solid #c0392b !important;
+  background: linear-gradient(to right, #fff5f5, white) !important;
+}

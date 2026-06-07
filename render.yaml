@@ -1,0 +1,16 @@
+# render.yaml — Render Blueprint for one-click backend deploy
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: taskscribe-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        # Set this to your Vercel frontend URL after deploying the client
+        value: https://your-vercel-app.vercel.app
