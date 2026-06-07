@@ -1,0 +1,10 @@
+{
+  "name": "personal-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal Task Manager — Vercel fullstack deployment",
+  "dependencies": {
+    "mongodb": "^6.3.0",
+    "uuid": "^9.0.0"
+  }
+}

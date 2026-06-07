@@ -15,9 +15,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/tasks": {
+      "/api/tasks": {
         target: "http://localhost:4000",
         changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
   },

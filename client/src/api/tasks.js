@@ -9,9 +9,7 @@
  *           in production, set VITE_API_URL env var (e.g. your Render URL)
  */
 
-const BASE = import.meta.env.VITE_API_URL
-  ? `${import.meta.env.VITE_API_URL}/tasks`
-  : "/tasks";
+const BASE = "/api/tasks";
 
 async function request(url, options = {}) {
   const res = await fetch(url, {
